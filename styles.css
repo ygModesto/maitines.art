@@ -1,0 +1,219 @@
+/* Maitines Studio
+   Pergamino de fondo, pizarra para el texto, piedra para los filetes,
+   rúbrica para el cursor y el subrayado de los enlaces,
+   y cera para la selección y lo que se señala. */
+
+:root {
+  --pizarra: #32373b;
+  --piedra: #4a5859;
+  --pergamino: #f4d6cc;
+  --cera: #f4b860;
+  --rubrica: #c83e4d;
+
+  --medida: 40rem;
+  --filete: 1px solid rgba(74, 88, 89, .3);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pergamino);
+  color: var(--pizarra);
+  font-family: "IBM Plex Mono", "Lucida Console", "Courier New", monospace;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+::selection { background: var(--cera); color: var(--pizarra); }
+
+/* Página: una sola columna centrada */
+.pagina {
+  max-width: calc(var(--medida) + 3rem);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 2rem;
+  padding: 1.75rem 0 0;
+}
+
+.marca {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--pizarra);
+  text-decoration: none;
+}
+
+.navegacion {
+  display: flex;
+  gap: 1.5rem;
+  font-size: .9375rem;
+}
+
+a {
+  color: var(--pizarra);
+  text-decoration: underline;
+  text-decoration-color: var(--rubrica);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+
+a:hover { background: var(--cera); }
+
+a:focus-visible {
+  outline: 1px solid var(--pizarra);
+  outline-offset: 3px;
+  background: var(--cera);
+}
+
+.marca:hover { background: none; }
+.navegacion a { text-decoration-color: transparent; }
+.navegacion a:hover,
+.navegacion a[aria-current="page"] { text-decoration-color: var(--rubrica); }
+
+/* Portada */
+.portada {
+  padding: clamp(3.5rem, 11vw, 7rem) 0 clamp(3rem, 8vw, 4.5rem);
+}
+
+.titulo {
+  margin: 0 0 1.75rem;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 7.5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.lema {
+  margin: 0;
+  max-width: 32rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Cursor de terminal: lo único que se mueve en la página */
+.cursor {
+  display: inline-block;
+  width: .5em;
+  height: .95em;
+  margin-left: .15em;
+  vertical-align: -.12em;
+  background: var(--rubrica);
+  animation: parpadeo 1.1s steps(1) infinite;
+}
+
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+/* Secciones separadas por un filete fino */
+.seccion {
+  padding: 2.25rem 0;
+  border-top: var(--filete);
+}
+
+.seccion h2,
+.documento h2 {
+  position: relative;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.seccion h2 { margin: 0 0 .85rem; font-size: 1.25rem; font-weight: 500; }
+
+.seccion p { margin: 0 0 1rem; }
+.seccion p:last-child { margin-bottom: 0; }
+
+/* Apps */
+.apps {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0 1.25rem;
+  padding: 1.25rem 0;
+}
+
+.app + .app { border-top: var(--filete); }
+
+.app-icono {
+  grid-row: span 3;
+  width: 4rem;
+  height: 4rem;
+  background: var(--piedra);
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.app h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.app p { margin: .2rem 0 .4rem; }
+
+/* Textos legales */
+.documento { padding: 3.25rem 0 2rem; }
+
+.documento h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+.fecha { margin: 0 0 2.25rem; color: var(--piedra); font-size: .9375rem; }
+
+.documento h2 { margin: 2.25rem 0 .6rem; font-size: 1.125rem; font-weight: 500; }
+
+.documento strong { font-weight: 500; background: rgba(244, 184, 96, .45); }
+.documento li strong { background: none; font-weight: 600; }
+
+.documento ul { padding-left: 1.5rem; list-style: "> "; }
+.documento li { margin-bottom: .35rem; }
+.documento li::marker { color: var(--rubrica); }
+
+.nota {
+  margin: 2rem 0;
+  padding: .85rem 1.1rem;
+  border: var(--filete);
+}
+
+/* Pie */
+.pie {
+  margin-top: 3rem;
+  padding: 1.75rem 0 3rem;
+  border-top: var(--filete);
+  font-size: .875rem;
+}
+
+.pie ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  list-style: none;
+  margin: 0 0 .85rem;
+  padding: 0;
+}
+
+.pie p { margin: 0; color: var(--piedra); }
+
+/* Móvil */
+@media (max-width: 40rem) {
+  .titulo { font-size: clamp(2.25rem, 11vw, 3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
