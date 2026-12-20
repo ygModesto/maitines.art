@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maitines Studio</title>
-  <meta name="description" content="Maitines Studio es un pequeño estudio que diseña y desarrolla aplicaciones con calma, cuidado y oficio.">
+  <title data-i18n="home.title">Maitines Studio</title>
+  <meta name="description" content="Maitines Studio is a small studio that designs and builds apps with calm, care and craft." data-i18n-attr="content:home.description">
   <meta name="theme-color" content="#32373b">
   <link rel="canonical" href="https://maitines.art/">
   <meta property="og:title" content="Maitines Studio">
-  <meta property="og:description" content="Aplicaciones hechas con calma, cuidado y oficio.">
+  <meta property="og:description" content="Apps made with calm, care and craft.">
   <meta property="og:url" content="https://maitines.art/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,21 +21,21 @@
 
     <header class="cabecera">
       <a class="marca" href="/">Maitines Studio</a>
-      <nav class="navegacion" aria-label="Principal">
+      <nav class="navegacion" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
         <!-- <a href="index.html#apps">Apps</a> -->
-        <a href="mailto:maitines.studio@gmail.com">Contacto</a>
+        <a href="mailto:maitines.studio@gmail.com" data-i18n="nav.contact">Contact</a>
       </nav>
     </header>
 
     <main>
       <section class="portada">
         <h1 class="titulo">Maitines Studio</h1>
-        <p class="lema">Un estudio de programación con alma de curador: pocas ideas, bien elegidas, bien hechas.<span class="cursor" aria-hidden="true"></span></p>
+        <p class="lema" data-i18n="home.tagline">A software studio with a curator's soul: few ideas, well chosen, well made.<span class="cursor" aria-hidden="true"></span></p>
       </section>
 
       <section class="seccion" id="que-hacemos">
-        <h2>Qué hacemos</h2>
-        <p>Curamos ideas y las convertimos en aplicaciones: seleccionadas con criterio, construidas con cuidado</p>
+        <h2 data-i18n="home.what.h">What we do</h2>
+        <p data-i18n="home.what.p">We curate ideas and turn them into apps: chosen with judgement, built with care</p>
         <!-- <p>Un estudio de programación con alma de curador: pocas ideas, bien elegidas, bien hechas.</p> -->
       </section>
 
@@ -53,19 +53,20 @@
       </section> -->
 
       <section class="seccion" id="contacto">
-        <h2>Contacto</h2>
-        <p><a href="mailto:maitines.studio@gmail.com">maitines.studio@gmail.com</a>. Respondemos personalmente.</p>
+        <h2 data-i18n="home.contact.h">Contact</h2>
+        <p data-i18n="home.contact.p"><a href="mailto:maitines.studio@gmail.com">maitines.studio@gmail.com</a>. We reply personally.</p>
       </section>
     </main>
 
     <footer class="pie">
       <ul>
-        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="privacidad.html" data-i18n="footer.privacy">Privacy policy</a></li>
         <li><a href="mailto:maitines.studio@gmail.com">maitines.studio@gmail.com</a></li>
       </ul>
       <p>© 2026 Maitines Studio</p>
     </footer>
 
   </div>
+  <script src="/i18n.js"></script>
 </body>
 </html>
